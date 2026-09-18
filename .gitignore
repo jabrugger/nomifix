@@ -1,0 +1,27 @@
+# Compilación y dependencias locales
+**/bin/
+**/obj/
+.dotnet-local/
+.packages/
+
+# Configuración personal del editor
+.vs/
+*.user
+*.suo
+
+# Registros, secretos y archivos temporales
+*.log
+.env
+.env.*
+!.env.example
+*.tmp
+__pycache__/
+*.pyc
+**/build/
+**/dist/
+
+# Resultados locales de revisión
+/revision-ejemplos/
+
+# Versión anterior, conservada solo en este equipo
+/Pyrthon (version anterior)/
