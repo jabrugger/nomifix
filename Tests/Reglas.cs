@@ -61,7 +61,7 @@ internal static class Reglas
         Archivo("Mi_libro.enc", "Mi_libro.pdf", onlyExt, Encoding.ASCII.GetBytes("%PDF-1.7"));
         Archivo("A. B. Simpson y su pasión misionera", "A. B. Simpson y su pasión misionera.pdf", new(), Encoding.ASCII.GetBytes("%PDF-1.7"));
         Archivo("Libro.pdf · versión 1", "Libro.pdf", new(), Encoding.ASCII.GetBytes("%PDF-1.7"));
-        Archivo("✨(JM) El_Buen_Sexo_PDFDrive.epub", "El Buen Sexo.epub", new() { DetectarExtensionPorContenido = false });
+        Archivo("✨(JM) El_Jardin_Azul_PDFDrive.epub", "El Jardin Azul.epub", new() { DetectarExtensionPorContenido = false });
     }
 }
 

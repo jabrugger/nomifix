@@ -87,7 +87,8 @@ partial class MainForm
         Font = new Font("Segoe UI", 10);
         BackColor = Canvas;
         ForeColor = Ink;
-        Text = "Nomifix · File renamer & organizer";
+        Text = "Nomifix Beta · Renombrar y organizar";
+        Icon = System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!);
         ClientSize = new Size(1080, 900);
         MinimumSize = new Size(1040, 860);
         StartPosition = FormStartPosition.CenterScreen;
@@ -168,7 +169,7 @@ partial class MainForm
         sort.Dock = DockStyle.Top; sort.Height = 300;
         sort.Controls.Add(Opcion(out chkClasificar, "Clasificar al terminar", "Mueve los archivos a las categorías de la carpeta de destino.", false), 0, 0);
         sort.Controls.Add(Opcion(out chkIdioma, "Separar libros por idioma", "Español/PDF, Inglés/EPUB, Portugués… según su contenido.", true), 0, 1);
-        sort.Controls.Add(Opcion(out chkInicial, "Agrupar libros por inicial", "Agrega A, B, C… dentro de cada formato, como en tus BAT.", false), 0, 2);
+        sort.Controls.Add(Opcion(out chkInicial, "Agrupar libros por inicial", "Agrega A, B, C… dentro de cada formato.", false), 0, 2);
         sort.Controls.Add(Texto("CARPETA DE DESTINO", 9, Muted, true), 0, 3);
         var dest = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, Margin = Padding.Empty };
         dest.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); dest.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110));
@@ -213,7 +214,7 @@ partial class MainForm
 
         var footer = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Margin = new Padding(0, 14, 0, 0) };
         footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 428));
+        footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 430));
         var status = Filas(Fija(48), Fija(5));
         lblEstado = Texto("●  En espera · Los cambios se aplican a los archivos", 9, Muted);
         status.Controls.Add(lblEstado, 0, 0);

@@ -22,9 +22,7 @@ if (args.Length == 1 && args[0] == "--papelera")
 if (args.Length == 2 && args[0] == "--idiomas")
 {
     var muestras = Directory.GetFiles(args[1]).Where(p =>
-        Path.GetFileName(p).StartsWith("Aliéntame") || Path.GetFileName(p).StartsWith("Mas de 1001") ||
-        Path.GetFileName(p).StartsWith("A Cura de Cristo") || Path.GetFileName(p).StartsWith("12 Sermones") ||
-        Path.GetFileName(p).StartsWith("What Faith Is") || Path.GetFileName(p).StartsWith("The Theology of Death"));
+        Path.GetExtension(p).ToLowerInvariant() is ".pdf" or ".epub");
     foreach (string ruta in muestras)
     {
         string name = RenombradorCore.ProponerNombre(ruta, Path.GetFileName(ruta), new() { UsarMetadatosEpub = true }, (_, _) => {});
