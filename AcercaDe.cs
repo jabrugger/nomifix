@@ -7,7 +7,7 @@ namespace Nomifix;
 
 internal sealed class AcercaDe : Form
 {
-    private const string Sitio = "https://ideaworks.com.ar/";
+    private const string Sitio = "https://ideaworks.com.ar/software/nomifix/";
 
     public AcercaDe()
     {
@@ -28,7 +28,9 @@ internal sealed class AcercaDe : Form
         page.Padding = new Padding(28, 18, 28, 18);
         Controls.Add(page);
 
-        var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3);
+        var version = Assembly.GetExecutingAssembly()
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+            .Replace("-beta.", " Beta ");
         page.Controls.Add(MainForm.Texto("Nomifix", 24, MainForm.Ink, true), 0, 0);
         page.Controls.Add(MainForm.Texto($"Versión {version}", 10, MainForm.Muted), 0, 1);
         page.Controls.Add(MainForm.Texto("Jorge Andrés Brugger · ideaworks", 10, MainForm.Ink), 0, 2);

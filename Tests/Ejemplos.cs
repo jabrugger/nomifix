@@ -27,7 +27,5 @@ internal static class Ejemplos
         File.WriteAllText(Path.Combine(salida, "duplicados.json"), JsonSerializer.Serialize(new { Candidatos = duplicates, Detalle = detalle }, new JsonSerializerOptions { WriteIndented = true }));
         Console.WriteLine($"Archivos: {paths.Length}. Cambios propuestos: {propuestas.Count(p => p.Nombre != p.Propuesto)}. Duplicados idénticos: {duplicates.Count}.");
         Console.WriteLine("Formatos: " + string.Join(", ", propuestas.GroupBy(p => p.Formato ?? "no identificado").OrderByDescending(g => g.Count()).Select(g => $"{g.Key}: {g.Count()}")));
-        foreach (var p in propuestas.Where(p => p.Nombre.Contains("ilustraciones", StringComparison.OrdinalIgnoreCase) || p.Nombre.Contains("Swindoll", StringComparison.OrdinalIgnoreCase)))
-            Console.WriteLine($"{p.Nombre} => {p.Propuesto}");
     }
 }

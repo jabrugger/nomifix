@@ -1,61 +1,91 @@
-# Nomifix — File renamer & organizer
+<p align="center"><img src="assets/nomifix.png" alt="Icono de Nomifix" width="112"></p>
 
-Renombra archivos, corrige extensiones, retira duplicados y organiza tu biblioteca en Windows.
+<h1 align="center">Nomifix <sup>Beta</sup></h1>
 
-Desarrollado en C# / Windows Forms (.NET 8).
+<p align="center">Renombra archivos, corrige extensiones, retira duplicados y organiza tu biblioteca en Windows.</p>
 
-## Nombres desde EPUB
+<p align="center"><b>Español</b> · <a href="README.en.md">English</a> · <a href="https://ideaworks.com.ar/software/nomifix/">Ficha</a></p>
 
-Activar **Renombrar EPUB con autor y título de sus metadatos** para usar el formato `Título - Autor.epub`. La opción está desactivada inicialmente. Con detección de extensión activada también reconoce EPUB que tengan una extensión incorrecta.
+![Resultado de procesar una carpeta con archivos ficticios](docs/img/resultado.png)
 
-Lee `META-INF/container.xml` para localizar el paquete OPF, selecciona el título principal cuando está indicado y reúne los autores. Excluye creadores identificados únicamente como traductores u otros roles. Sin autor usa solo el título; sin título utilizable mantiene el nombre obtenido por las otras opciones. No modifica el contenido del libro ni consulta servicios externos.
+> [!WARNING]
+> Nomifix está en **Beta**. Aplica los cambios directamente: **no tiene vista previa ni deshacer**.
+> Probalo primero sobre una **copia** de tus archivos y **nunca** sobre carpetas de programas, proyectos de código, repositorios Git ni carpetas del sistema.
 
-El título proviene de los metadatos: si ya está truncado allí, no puede reconstruirlo. Los nombres se adaptan a Windows y se limitan a 220 caracteres antes de agregar extensión/sufijo. Los destinos existentes nunca se sobrescriben.
+## Qué hace
 
-## Compilación y pruebas
+- **Normaliza nombres:** ordena espacios y guiones, cambia guiones bajos por espacios, quita comas en casos como `Apellido, Nombre`, emojis, marcas de descarga (`PDFDrive`, `b-ok.xyz`, `JM`) y «versión N» al final.
+- **Corrige caracteres:** `JosÃ©` → `José`.
+- **Detecta extensiones por contenido:** PDF, EPUB, Office, imágenes, audio, video y comprimidos, entre otros.
+- **Retira duplicados idénticos:** compara el contenido completo dentro de cada carpeta y envía las copias a la Papelera.
+- **Usa los metadatos de EPUB:** `Título - Autor.epub` (opcional).
+- **Clasifica:** mueve a categorías y separa libros por idioma e inicial (opcional).
+
+Todo funciona en tu equipo, sin conexión y sin enviar datos.
+
+## Instalación
+
+Requiere Windows 10 u 11 de 64 bits.
+
+1. Descargá `Nomifix-1.0.0-beta.1-win-x64.zip` desde [Releases](https://github.com/jabrugger/nomifix/releases).
+2. Extraelo en una carpeta donde tengas permiso de escritura (no en `Archivos de programa`).
+3. Ejecutá `Nomifix.exe`, dejando la carpeta `Lingua` a su lado. No hay instalador ni hace falta instalar .NET.
+
+El ejecutable no está firmado digitalmente: Windows SmartScreen puede mostrar una advertencia.
+
+## Uso
+
+![Ventana principal](docs/img/principal.png)
+
+1. **+ Agregar** una o más carpetas.
+2. Revisá las opciones. **Están activadas al empezar:** normalizar, corregir caracteres, detectar extensiones, resolver nombres repetidos, **retirar duplicados** e **incluir subcarpetas**.
+3. **Procesar archivos.** No se pide confirmación.
+
+Para un primer intento prudente, desactivá «Incluir subcarpetas», «Retirar duplicados idénticos» y «Detectar y corregir extensiones».
+
+### Clasificación
+
+![Pestaña de clasificación](docs/img/clasificacion.png)
+
+Activá **Clasificar al terminar** y elegí un destino. Los archivos que no son libros van a `Audio`, `Documentos`, `Comprimidos`, `Imagenes`, `Videos`, `Software`, `Modulos_Software` u `Otros`. Los libros van a `PDF`, `EPUB` u `Otros libros`, opcionalmente bajo su idioma y por inicial (`Español/PDF/A`). Los archivos se **mueven**.
+
+### Deshacer a mano
+
+`nomifix.log`, junto al ejecutable, anota cada renombrado con la ruta anterior y la nueva. No hay deshacer automático. Las copias retiradas se recuperan desde la Papelera. El registro contiene rutas completas: revisalo antes de compartirlo.
+
+## Límites conocidos
+
+| Caso | Qué pasa hoy |
+|---|---|
+| Carpetas de Git o de código | Se procesan como cualquier otra: `.git/HEAD` → `HEAD.txt`, `__init__.py` → `init.py`. Pueden quedar inservibles. |
+| Archivos de texto sin extensión | Reciben `.txt` (`Makefile` → `Makefile.txt`). |
+| Formatos basados en ZIP no reconocidos | `.whl`, `.kmz` u `.odg` pasan a `.zip`. |
+| Archivos cuyo contenido empieza con `BM` | Se toman por imagen: un `.csv` puede pasar a `.bmp`. |
+| Archivos repetidos a propósito | Si son idénticos y están en la misma carpeta, solo queda uno. |
+| PDF escaneados | No hay OCR: el idioma queda `Sin determinar`. |
+| Unidades de red o extraíbles | No se retiran duplicados. |
+| Idioma de la interfaz | Solo español. |
+
+Los nombres existentes no se sobrescriben. Las preferencias se guardan en `%LOCALAPPDATA%\NomiFix\settings.json`; «Clasificar al terminar» y el destino no se recuerdan.
+
+## Pendiente
+
+Vista previa y deshacer, exclusión de carpetas de código y del sistema, OCR para PDF escaneados e identificación bibliográfica.
+
+## Compilar y probar
+
+Con el SDK de .NET 8 o posterior:
 
 ```powershell
 dotnet build Nomifix.csproj
+```
+
+```powershell
 dotnet run --project Tests/Nomifix.Tests.csproj
 ```
 
-Las comprobaciones generan archivos sintéticos en carpetas temporales y cubren EPUB, opciones independientes, extensiones, caracteres, colisiones, repetición y resumen de resultados. No usan archivos del usuario.
-
-## Preferencias
-
-Al cerrar, Nomifix guarda las opciones de procesamiento, las de organización de libros, «Incluir subcarpetas» y los parámetros de la pestaña **Reintentos** en `%LOCALAPPDATA%\NomiFix\settings.json`, y las recupera al abrir. **Clasificar al terminar** y la carpeta de destino no se guardan: mover archivos se activa en cada sesión.
-
-Los reintentos se usan cuando otro programa tiene un archivo bloqueado: de 1 a 20 intentos (predeterminado 7) con 0,1 a 30 segundos de espera (predeterminado 1,5). Si el archivo de preferencias falta o está dañado, se usan los valores predeterminados.
-
-## Reglas generales
-
-- Con todas las operaciones desactivadas los nombres quedan intactos.
-- Normalización conserva la puntuación válida, ordena espacios y guiones, transforma guiones bajos en espacios (excepto sufijos `_1`, `_2`, etc.) y elimina `versión N` únicamente al final.
-- La corrección de caracteres repara secuencias UTF-8 interpretadas como Latin-1 o Windows-1252. Ya no sustituye caracteres válidos aislados como `ª`, `¡` o `ï`.
-- La detección conserva la extensión cuando no reconoce el contenido. La recuperación de texto se aplica a archivos sin extensión o con `.unknown`, `.enc`, `.tmpfix` o `.bin`; no reemplaza extensiones de CSV, JSON ni código fuente por `.txt`.
-- Los cambios se aplican con un solo movimiento final. Si el destino existe y los nombres únicos están desactivados, se omite el archivo sin renombrados intermedios.
-- El resumen informa archivos renombrados, sin cambios, omitidos y errores. Un error al recorrer una carpeta no impide recorrer las otras carpetas accesibles. Se evitan enlaces a subdirectorios para no entrar en ciclos.
-
-## Duplicados
-
-La opción **Retirar duplicados idénticos** está activada por defecto. Cada carpeta se trata por separado: primero se agrupa por tamaño y luego se compara el contenido completo por bloques. Se conserva el nombre más limpio y los restantes se envían a la Papelera antes de renombrar. El reciclado automático requiere una unidad local fija; si falla, se conserva el archivo y se registra el error. Nunca se compara una carpeta con sus subcarpetas.
-
-Los metadatos EPUB se usan automáticamente cuando el título coincide con el nombre actual o completa su prefijo truncado. Si contradicen el título del archivo, se conserva el nombre y se registra el caso para revisar. Se quita la marca inicial `JM ` y se conservan prefijos numéricos.
-
-La identificación bibliográfica por web está anotada en `PENDIENTES.md`; aún no está implementada.
-
-## Clasificación integrada
-
-En la pestaña **Clasificación**, activar **Clasificar al terminar** y elegir una carpeta de destino. La opción está desactivada inicialmente. No modifica los BAT ni sus carpetas por sí sola.
-
-- No libros: Audio, Documentos, Comprimidos, Imagenes, Videos, Software, Modulos_Software y Otros.
-- Libros: PDF, EPUB y Otros libros. Con idioma activado, la estructura es `Español/PDF`, `Inglés/EPUB`, `Portugués/PDF`, etc. Con inicial activada, se agrega `A`, `B`, etc. Solo los libros usan idioma e inicial.
-- El idioma se estima localmente sobre muestras de texto de PDF y EPUB. Las muestras contradictorias o insuficientes van a `Sin determinar`; otros idiomas reconocidos van a `Otros idiomas`. Los PDF escaneados necesitan OCR, pendiente para otra iteración.
-- El destino puede ser una subcarpeta del origen: se excluye del recorrido para no reprocesarlo. No se permite que sea el mismo origen ni un antecesor de este. Las colisiones no sobrescriben archivos.
-- Los duplicados se comparan dentro de sus carpetas originales antes de clasificar; no se eliminan copias procedentes de carpetas distintas por coincidir en el destino.
-
-Dependencias: [PdfPig 0.1.16](https://github.com/UglyToad/PdfPig) para extracción de texto y [SearchPioneer.Lingua 2.0.0](https://github.com/searchpioneer/lingua-dotnet) para identificar idioma, ambas ejecutadas localmente. OCR y búsqueda web todavía no están implementados.
+Más en [CONTRIBUTING](CONTRIBUTING.md) · [CHANGELOG](CHANGELOG.md) · [SECURITY](SECURITY.md)
 
 ## Licencia
 
-[MIT](LICENSE) © 2026 Jorge Andrés Brugger.
+[MIT](LICENSE) © 2026 Jorge Andrés Brugger · ideaworks. Componentes de terceros: [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES.md).
