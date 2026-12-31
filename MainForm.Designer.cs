@@ -214,7 +214,7 @@ partial class MainForm
 
         var footer = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Margin = new Padding(0, 14, 0, 0) };
         footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 428));
+        footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 430));
         var status = Filas(Fija(48), Fija(5));
         lblEstado = Texto("●  En espera · Los cambios se aplican a los archivos", 9, Muted);
         status.Controls.Add(lblEstado, 0, 0);

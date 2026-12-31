@@ -18,13 +18,13 @@ internal sealed class AcercaDe : Form
         BackColor = Color.White;
         ForeColor = MainForm.Ink;
         Text = "Acerca de Nomifix";
-        ClientSize = new Size(420, 276);
+        ClientSize = new Size(420, 302);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         StartPosition = FormStartPosition.CenterParent;
         MaximizeBox = MinimizeBox = ShowInTaskbar = false;
 
         var page = MainForm.Filas(MainForm.Fija(42), MainForm.Fija(26), MainForm.Fija(34),
-            MainForm.Fija(26), MainForm.Fija(26), MainForm.Flexible(), MainForm.Fija(40));
+            MainForm.Fija(26), MainForm.Fija(26), MainForm.Fija(26), MainForm.Flexible(), MainForm.Fija(40));
         page.Padding = new Padding(28, 18, 28, 18);
         Controls.Add(page);
 
@@ -44,13 +44,14 @@ internal sealed class AcercaDe : Form
             ActiveLinkColor = MainForm.Accent, VisitedLinkColor = MainForm.Accent
         };
         enlace.LinkClicked += (_, _) => AbrirSitio();
-        page.Controls.Add(enlace, 0, 4);
+        page.Controls.Add(enlace, 0, 5);
+        page.Controls.Add(MainForm.Texto("Usa PdfPig y SearchPioneer.Lingua (Apache-2.0)", 9, MainForm.Muted), 0, 4);
 
         var cerrar = MainForm.Boton("Cerrar");
         cerrar.Anchor = AnchorStyles.Right;
         cerrar.Margin = Padding.Empty;
         cerrar.DialogResult = DialogResult.OK;
-        page.Controls.Add(cerrar, 0, 6);
+        page.Controls.Add(cerrar, 0, 7);
         AcceptButton = CancelButton = cerrar;
         ActiveControl = cerrar;
         ResumeLayout(true);
