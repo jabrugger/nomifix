@@ -251,6 +251,12 @@ public partial class MainForm : Form
         if (!e.Cancel) ConfiguracionPersistente.Guardar(LeerPreferencias());
     }
 
+    private void btnAcercaDe_Click(object? sender, EventArgs e)
+    {
+        using var dlg = new AcercaDe();
+        dlg.ShowDialog(this);
+    }
+
     private void btnCerrar_Click(object? sender, EventArgs e)
     {
         if (_procesando)

@@ -17,9 +17,9 @@ partial class MainForm
     private ProgressBar progressBar = null!;
     private NumericUpDown numIntentos = null!, numEspera = null!;
     private Label lblEstado = null!, lblCarpetas = null!, lblVacio = null!;
-    private static readonly Color Ink = Color.FromArgb(29, 42, 55);
-    private static readonly Color Muted = Color.FromArgb(94, 110, 123);
-    private static readonly Color Accent = Color.FromArgb(16, 112, 102);
+    internal static readonly Color Ink = Color.FromArgb(29, 42, 55);
+    internal static readonly Color Muted = Color.FromArgb(94, 110, 123);
+    internal static readonly Color Accent = Color.FromArgb(16, 112, 102);
     private static readonly Color Canvas = Color.FromArgb(242, 245, 247);
 
     protected override void Dispose(bool disposing)
@@ -28,14 +28,14 @@ partial class MainForm
         base.Dispose(disposing);
     }
 
-    private static Label Texto(string text, float size, Color color, bool bold = false) => new()
+    internal static Label Texto(string text, float size, Color color, bool bold = false) => new()
     {
         Text = text, AutoSize = false, Dock = DockStyle.Fill,
         Font = new Font("Segoe UI", size, bold ? FontStyle.Bold : FontStyle.Regular),
         ForeColor = color, TextAlign = ContentAlignment.MiddleLeft, Margin = Padding.Empty
     };
 
-    private static Button Boton(string text, bool primary = false)
+    internal static Button Boton(string text, bool primary = false)
     {
         var button = new Button
         {
@@ -51,7 +51,7 @@ partial class MainForm
         return button;
     }
 
-    private static TableLayoutPanel Filas(params RowStyle[] rows)
+    internal static TableLayoutPanel Filas(params RowStyle[] rows)
     {
         var panel = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1,
             RowCount = rows.Length, Margin = Padding.Empty, Padding = Padding.Empty };
@@ -59,8 +59,8 @@ partial class MainForm
         foreach (var row in rows) panel.RowStyles.Add(row);
         return panel;
     }
-    private static RowStyle Fija(float height) => new(SizeType.Absolute, height);
-    private static RowStyle Flexible() => new(SizeType.Percent, 100);
+    internal static RowStyle Fija(float height) => new(SizeType.Absolute, height);
+    internal static RowStyle Flexible() => new(SizeType.Percent, 100);
 
     private static Control Opcion(out CheckBox check, string title, string description, bool selected)
     {
@@ -213,7 +213,7 @@ partial class MainForm
 
         var footer = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Margin = new Padding(0, 14, 0, 0) };
         footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 312));
+        footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 428));
         var status = Filas(Fija(48), Fija(5));
         lblEstado = Texto("●  En espera · Los cambios se aplican a los archivos", 9, Muted);
         status.Controls.Add(lblEstado, 0, 0);
@@ -221,9 +221,9 @@ partial class MainForm
         status.Controls.Add(progressBar, 0, 1);
         footer.Controls.Add(status, 0, 0);
         var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false, Margin = Padding.Empty };
-        btnCerrar = Boton("Cerrar"); btnProcesar = Boton("Procesar archivos", true);
-        btnCerrar.Click += btnCerrar_Click; btnProcesar.Click += btnProcesar_Click;
-        actions.Controls.AddRange([btnCerrar, btnProcesar]);
+        var btnAcercaDe = Boton("Acerca de"); btnCerrar = Boton("Cerrar"); btnProcesar = Boton("Procesar archivos", true);
+        btnAcercaDe.Click += btnAcercaDe_Click; btnCerrar.Click += btnCerrar_Click; btnProcesar.Click += btnProcesar_Click;
+        actions.Controls.AddRange([btnAcercaDe, btnCerrar, btnProcesar]);
         footer.Controls.Add(actions, 1, 0);
         page.Controls.Add(footer, 0, 3);
         lstCarpetas.SelectedIndexChanged += (_, _) => ActualizarCarpetas();

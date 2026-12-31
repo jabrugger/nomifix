@@ -55,3 +55,7 @@ En la pestaña **Clasificación**, activar **Clasificar al terminar** y elegir u
 - Los duplicados se comparan dentro de sus carpetas originales antes de clasificar; no se eliminan copias procedentes de carpetas distintas por coincidir en el destino.
 
 Dependencias: [PdfPig 0.1.16](https://github.com/UglyToad/PdfPig) para extracción de texto y [SearchPioneer.Lingua 2.0.0](https://github.com/searchpioneer/lingua-dotnet) para identificar idioma, ambas ejecutadas localmente. OCR y búsqueda web todavía no están implementados.
+
+## Licencia
+
+[MIT](LICENSE) © 2026 Jorge Andrés Brugger.
