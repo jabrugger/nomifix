@@ -15,6 +15,7 @@ partial class MainForm
     private Button btnDestino = null!;
     private RichTextBox txtLog = null!;
     private ProgressBar progressBar = null!;
+    private NumericUpDown numIntentos = null!, numEspera = null!;
     private Label lblEstado = null!, lblCarpetas = null!, lblVacio = null!;
     private static readonly Color Ink = Color.FromArgb(29, 42, 55);
     private static readonly Color Muted = Color.FromArgb(94, 110, 123);
@@ -182,7 +183,20 @@ partial class MainForm
         sort.Controls.Add(dest, 0, 4);
         sort.Controls.Add(Texto("Los nombres repetidos se conservan con un sufijo.\nEl idioma pendiente de revisión va a «Sin determinar».", 9, Muted), 0, 5);
         tabSort.Controls.Add(sort);
-        tabs.TabPages.AddRange([tabNames, tabSort]);
+        var tabRetry = new TabPage("Reintentos") { BackColor = Color.White, Padding = new Padding(10), AutoScroll = true };
+        var retry = Filas(Fija(24), Fija(42), Fija(24), Fija(42), Fija(44));
+        retry.Dock = DockStyle.Top; retry.Height = 176;
+        retry.Controls.Add(Texto("CANTIDAD DE INTENTOS", 9, Muted, true), 0, 0);
+        numIntentos = new NumericUpDown { Minimum = ConfiguracionPersistente.MinIntentos, Maximum = ConfiguracionPersistente.MaxIntentosPermitidos,
+            Width = 110, Margin = new Padding(0, 4, 0, 0), AccessibleName = "Cantidad de intentos" };
+        retry.Controls.Add(numIntentos, 0, 1);
+        retry.Controls.Add(Texto("ESPERA ENTRE INTENTOS (SEGUNDOS)", 9, Muted, true), 0, 2);
+        numEspera = new NumericUpDown { Minimum = (decimal)ConfiguracionPersistente.MinEspera, Maximum = (decimal)ConfiguracionPersistente.MaxEspera,
+            DecimalPlaces = 1, Increment = 0.5m, Width = 110, Margin = new Padding(0, 4, 0, 0), AccessibleName = "Segundos de espera entre intentos" };
+        retry.Controls.Add(numEspera, 0, 3);
+        retry.Controls.Add(Texto("Se usan cuando otro programa tiene un archivo bloqueado.", 9, Muted), 0, 4);
+        tabRetry.Controls.Add(retry);
+        tabs.TabPages.AddRange([tabNames, tabSort, tabRetry]);
         rules.Controls.Add(tabs, 0, 2);
         body.Controls.Add(rules, 1, 0);
 

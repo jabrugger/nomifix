@@ -21,6 +21,12 @@ dotnet run --project Tests/Nomifix.Tests.csproj
 
 Las comprobaciones generan archivos sintéticos en carpetas temporales y cubren EPUB, opciones independientes, extensiones, caracteres, colisiones, repetición y resumen de resultados. No usan archivos del usuario.
 
+## Preferencias
+
+Al cerrar, Nomifix guarda las opciones de procesamiento, las de organización de libros, «Incluir subcarpetas» y los parámetros de la pestaña **Reintentos** en `%LOCALAPPDATA%\NomiFix\settings.json`, y las recupera al abrir. **Clasificar al terminar** y la carpeta de destino no se guardan: mover archivos se activa en cada sesión.
+
+Los reintentos se usan cuando otro programa tiene un archivo bloqueado: de 1 a 20 intentos (predeterminado 7) con 0,1 a 30 segundos de espera (predeterminado 1,5). Si el archivo de preferencias falta o está dañado, se usan los valores predeterminados.
+
 ## Reglas generales
 
 - Con todas las operaciones desactivadas los nombres quedan intactos.

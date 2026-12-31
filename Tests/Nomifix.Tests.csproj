@@ -13,5 +13,6 @@
     <PackageReference Include="SearchPioneer.Lingua" Version="2.0.0" />
     <Compile Include="..\RenombradorCore.cs" Link="RenombradorCore.cs" />
     <Compile Include="..\MetadatosEpub.cs" Link="MetadatosEpub.cs" />
+    <Compile Include="..\ConfiguracionPersistente.cs" Link="ConfiguracionPersistente.cs" />
   </ItemGroup>
 </Project>

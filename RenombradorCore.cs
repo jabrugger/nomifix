@@ -8,6 +8,7 @@ namespace Nomifix;
 
 /// <summary>
 /// Opciones configurables desde la interfaz. Cada check de la UI mapea a una propiedad.
+/// Incluye parámetros de reintentos para archivos bloqueados.
 /// </summary>
 public class OpcionesRenombrado
 {
@@ -23,6 +24,7 @@ public class OpcionesRenombrado
     public string CarpetaDestino { get; set; } = "";
     public bool IncluirSubcarpetas { get; set; } = true;
 
+    // Parámetros de reintentos para archivos bloqueados (desde persistencia)
     public int MaxIntentos { get; set; } = 7;
     public double EsperaSegundos { get; set; } = 1.5;
 }

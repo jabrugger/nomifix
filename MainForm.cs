@@ -15,7 +15,42 @@ public partial class MainForm : Form
     public MainForm()
     {
         InitializeComponent();
+        AplicarPreferencias(ConfiguracionPersistente.Cargar());
     }
+
+    // ------------------------------------------------------------------
+    // Preferencias
+    // ------------------------------------------------------------------
+
+    private void AplicarPreferencias(Preferencias pref)
+    {
+        chkCorregir.Checked = pref.CorregirCaracteres;
+        chkNormalizar.Checked = pref.NormalizarNombres;
+        chkExtension.Checked = pref.DetectarExtensionPorContenido;
+        chkUnico.Checked = pref.GenerarNombreUnico;
+        chkMetadatosEpub.Checked = pref.UsarMetadatosEpub;
+        chkDuplicados.Checked = pref.EliminarDuplicados;
+        chkIdioma.Checked = pref.ClasificarPorIdioma;
+        chkInicial.Checked = pref.ClasificarPorInicial;
+        chkSubcarpetas.Checked = pref.IncluirSubcarpetas;
+        numIntentos.Value = pref.MaxIntentos;
+        numEspera.Value = (decimal)pref.EsperaSegundos;
+    }
+
+    private Preferencias LeerPreferencias() => new()
+    {
+        CorregirCaracteres = chkCorregir.Checked,
+        NormalizarNombres = chkNormalizar.Checked,
+        DetectarExtensionPorContenido = chkExtension.Checked,
+        GenerarNombreUnico = chkUnico.Checked,
+        UsarMetadatosEpub = chkMetadatosEpub.Checked,
+        EliminarDuplicados = chkDuplicados.Checked,
+        ClasificarPorIdioma = chkIdioma.Checked,
+        ClasificarPorInicial = chkInicial.Checked,
+        IncluirSubcarpetas = chkSubcarpetas.Checked,
+        MaxIntentos = (int)numIntentos.Value,
+        EsperaSegundos = (double)numEspera.Value
+    };
 
     // ------------------------------------------------------------------
     // Carpetas
@@ -99,7 +134,9 @@ public partial class MainForm : Form
             DetectarExtensionPorContenido = chkExtension.Checked,
             GenerarNombreUnico = chkUnico.Checked,
             EliminarDuplicados = chkDuplicados.Checked,
-            UsarMetadatosEpub = chkMetadatosEpub.Checked
+            UsarMetadatosEpub = chkMetadatosEpub.Checked,
+            MaxIntentos = (int)numIntentos.Value,
+            EsperaSegundos = (double)numEspera.Value
         };
 
         SetProcesando(true);
@@ -160,6 +197,8 @@ public partial class MainForm : Form
         chkClasificar.Enabled = !procesando;
         chkIdioma.Enabled = !procesando;
         chkInicial.Enabled = !procesando;
+        numIntentos.Enabled = !procesando;
+        numEspera.Enabled = !procesando;
         btnDestino.Enabled = !procesando;
         progressBar.Visible = procesando;
         btnProcesar.Text = procesando ? "Procesando…" : "Procesar archivos";
@@ -209,6 +248,7 @@ public partial class MainForm : Form
                 "Nomifix", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         base.OnFormClosing(e);
+        if (!e.Cancel) ConfiguracionPersistente.Guardar(LeerPreferencias());
     }
 
     private void btnCerrar_Click(object? sender, EventArgs e)
