@@ -78,7 +78,7 @@ public static class RenombradorCore
         "config", "description", "hosts"
     };
 
-    private static bool ConservarNombre(string original) =>
+    internal static bool ConservarNombre(string original) =>
         TextosSinExtension.Contains(original) ||
         ExtensionesDeCodigo.Contains(Path.GetExtension(original)) ||
         Regex.IsMatch(Path.GetFileNameWithoutExtension(original), "^__.+__$");
