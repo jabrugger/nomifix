@@ -36,6 +36,54 @@ public class OpcionesRenombrado
 public static class RenombradorCore
 {
     // ------------------------------------------------------------------
+    // Carpetas y nombres que no se deben tocar
+    // ------------------------------------------------------------------
+
+    private static readonly HashSet<string> CarpetasProtegidas = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ".git", ".svn", ".hg", ".bzr", "_darcs", "CVS",
+        "node_modules", "bower_components", "vendor", "__pycache__", ".venv", "venv", ".tox",
+        ".vs", ".idea", ".vscode", ".gradle",
+        "$RECYCLE.BIN", "System Volume Information"
+    };
+
+    private static readonly string[] CarpetasDeSistema = new[]
+    {
+        Environment.SpecialFolder.Windows, Environment.SpecialFolder.ProgramFiles,
+        Environment.SpecialFolder.ProgramFilesX86, Environment.SpecialFolder.CommonApplicationData
+    }.Select(f => Environment.GetFolderPath(f)).Where(p => p.Length > 0).ToArray();
+
+    /// <summary>Solo examina la ruta: no lee ni modifica el disco.</summary>
+    internal static bool EsCarpetaProtegida(string ruta) =>
+        Path.GetFullPath(ruta).Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+            .Any(CarpetasProtegidas.Contains) ||
+        CarpetasDeSistema.Any(sistema => DentroDe(ruta, sistema));
+
+    // En el código, los guiones bajos son parte del nombre que otros archivos usan.
+    private static readonly HashSet<string> ExtensionesDeCodigo = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ".py", ".pyi", ".pyw", ".whl", ".rb", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".vue", ".svelte",
+        ".java", ".kt", ".scala", ".c", ".h", ".cpp", ".hpp", ".cs", ".cshtml", ".razor", ".vb", ".go", ".rs",
+        ".php", ".swift", ".dart", ".lua", ".pl", ".sh", ".bash", ".ps1", ".psm1", ".psd1", ".bat", ".cmd",
+        ".sql", ".css", ".scss"
+    };
+
+    private static readonly HashSet<string> TextosSinExtension = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "Makefile", "GNUmakefile", "Dockerfile", "Containerfile", "Rakefile", "Gemfile", "Procfile",
+        "Vagrantfile", "Jenkinsfile", "Brewfile", "Justfile", "CODEOWNERS", "gradlew", "mvnw",
+        "LICENSE", "LICENCE", "COPYING", "NOTICE", "README", "CHANGELOG", "AUTHORS", "CONTRIBUTING",
+        "INSTALL", "VERSION",
+        "HEAD", "FETCH_HEAD", "ORIG_HEAD", "MERGE_HEAD", "COMMIT_EDITMSG", "packed-refs",
+        "config", "description", "hosts"
+    };
+
+    private static bool ConservarNombre(string original) =>
+        TextosSinExtension.Contains(original) ||
+        ExtensionesDeCodigo.Contains(Path.GetExtension(original)) ||
+        Regex.IsMatch(Path.GetFileNameWithoutExtension(original), "^__.+__$");
+
+    // ------------------------------------------------------------------
     // Normalización de nombres
     // ------------------------------------------------------------------
 
@@ -147,6 +195,16 @@ public static class RenombradorCore
         return Encoding.ASCII.GetString(datos, a, b - a);
     }
 
+    // «BM» son solo dos letras: exigir además una cabecera BMP coherente.
+    private static bool EsBmp(byte[] datos, int leidos)
+    {
+        if (leidos < 26 || datos[0] != (byte)'B' || datos[1] != (byte)'M') return false;
+        if (BitConverter.ToUInt32(datos, 6) != 0) return false; // Reservado.
+        uint cabecera = BitConverter.ToUInt32(datos, 14);
+        return cabecera is 12 or 16 or 40 or 52 or 56 or 64 or 108 or 124 &&
+            BitConverter.ToUInt32(datos, 10) >= 14 + cabecera;
+    }
+
     private static bool EsTextoPlano(byte[] datos, int leidos)
     {
         if (leidos == 0) return false;
@@ -203,7 +261,7 @@ public static class RenombradorCore
             else if (EmpiezaCon(header, leidos, [0x00, 0x00, 0x01, 0xBA]) ||
                      EmpiezaCon(header, leidos, [0x00, 0x00, 0x01, 0xB3])) return "mpeg";
             else if (EmpiezaCon(header, leidos, Encoding.ASCII.GetBytes("MThd"))) return "midi";
-            else if (EmpiezaCon(header, leidos, Encoding.ASCII.GetBytes("BM"))) return "bmp";
+            else if (EsBmp(header, leidos)) return "bmp";
             else if (EmpiezaCon(header, leidos, [0x1F, 0x8B, 0x08])) return "gz";
             else if (EmpiezaCon(header, leidos, Encoding.ASCII.GetBytes("ID3")) ||
                      (leidos > 8 && header[4] == (byte)'f' && header[5] == (byte)'t' &&
@@ -231,7 +289,8 @@ public static class RenombradorCore
             else if (EsTextoPlano(header, leidos))
             {
                 string ext = Path.GetExtension(hintName).ToLowerInvariant();
-                if (ext is "" or ".unknown" or ".enc" or ".tmpfix" or ".bin") return "txt";
+                if (ext is "" or ".unknown" or ".enc" or ".tmpfix" or ".bin" &&
+                    !TextosSinExtension.Contains(hintName)) return "txt";
             }
         }
         catch (Exception)
@@ -329,7 +388,8 @@ public static class RenombradorCore
                 extension.ToLowerInvariant() is not ".unknown" and not ".tmpfix";
             if (sufijoNoEsExtension) nombre = original;
             if (opciones.CorregirCaracteres) nombre = CorregirCaracteres(nombre);
-            if (opciones.NormalizarNombres)
+            bool conservarNombre = ConservarNombre(original);
+            if (opciones.NormalizarNombres && !conservarNombre)
             {
                 string normalizado = NormalizarNombre(nombre);
                 if (!string.IsNullOrWhiteSpace(normalizado)) nombre = normalizado;
@@ -347,7 +407,7 @@ public static class RenombradorCore
             }
             if (opciones.UsarMetadatosEpub && extension.Equals(".epub", StringComparison.OrdinalIgnoreCase))
                 nombre = MetadatosEpub.ObtenerNombre(ruta, log, original) ?? nombre;
-            if (opciones.NormalizarNombres && opciones.UsarMetadatosEpub)
+            if (opciones.NormalizarNombres && opciones.UsarMetadatosEpub && !conservarNombre)
                 nombre = LimpiarMarcas(nombre).Trim();
 
             return nombre + extension;
@@ -426,6 +486,17 @@ public static class RenombradorCore
             throw new ArgumentException("La carpeta de origen debe estar fuera de la carpeta de destino.");
         var archivos = new List<string>();
         var pendientes = new Stack<string>();
+        void Proteger(string ruta)
+        {
+            consola($"🛡️ Carpeta protegida, no se toca: {ruta}");
+            log("INFO", $"Carpeta protegida (control de versiones, dependencias o sistema), sin cambios: '{ruta}'");
+        }
+        if (EsCarpetaProtegida(directorioBase))
+        {
+            Proteger(directorioBase);
+            resultado.Omitidos++;
+            return resultado;
+        }
         pendientes.Push(Path.GetFullPath(directorioBase));
         // Enumerar antes de renombrar. Un directorio inaccesible no cancela a sus hermanos.
         while (pendientes.TryPop(out var carpeta))
@@ -435,8 +506,11 @@ public static class RenombradorCore
                 archivos.AddRange(Directory.GetFiles(carpeta));
                 if (opciones.IncluirSubcarpetas)
                     foreach (var sub in Directory.GetDirectories(carpeta))
-                        if ((File.GetAttributes(sub) & FileAttributes.ReparsePoint) == 0 &&
+                    {
+                        if (EsCarpetaProtegida(sub)) Proteger(sub);
+                        else if ((File.GetAttributes(sub) & FileAttributes.ReparsePoint) == 0 &&
                             !(opciones.ClasificarArchivos && DentroDe(sub, opciones.CarpetaDestino))) pendientes.Push(sub);
+                    }
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {

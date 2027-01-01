@@ -57,10 +57,10 @@ Activá **Clasificar al terminar** y elegí un destino. Los archivos que no son 
 
 | Caso | Qué pasa hoy |
 |---|---|
-| Carpetas de Git o de código | Se procesan como cualquier otra: `.git/HEAD` → `HEAD.txt`, `__init__.py` → `init.py`. Pueden quedar inservibles. |
-| Archivos de texto sin extensión | Reciben `.txt` (`Makefile` → `Makefile.txt`). |
-| Formatos basados en ZIP no reconocidos | `.whl`, `.kmz` u `.odg` pasan a `.zip`. |
-| Archivos cuyo contenido empieza con `BM` | Se toman por imagen: un `.csv` puede pasar a `.bmp`. |
+| Carpetas de control de versiones, dependencias y sistema | **No se tocan** ni se recorren: `.git`, `.svn`, `.hg`, `.bzr`, `_darcs`, `CVS`, `node_modules`, `bower_components`, `vendor`, `__pycache__`, `.venv`, `venv`, `.tox`, `.vs`, `.idea`, `.vscode`, `.gradle`, la Papelera, `Windows`, `Program Files` y `ProgramData`. Tampoco lo que esté dentro de ellas. |
+| El resto de un proyecto de código | **Sí se procesa.** Conservan su nombre los archivos de código (`.py`, `.js`, `.cs`, `.sh`, `.whl`, etc.) y los tipo `__init__`; los demás se normalizan como siempre. Con «Retirar duplicados» activado, los archivos idénticos (por ejemplo, vacíos) se retiran igual. |
+| Archivos de texto sin extensión | `Makefile`, `Dockerfile`, `LICENSE`, `README`, `HEAD` y otros nombres conocidos quedan igual. Cualquier otro recibe `.txt`. |
+| Formatos basados en ZIP no reconocidos | Se conservan `.cbz`, `.jar`, `.apk`, `.xpi`, `.whl`, `.kmz` y `.odg`. Otros (por ejemplo `.nupkg` o `.vsix`) pasan a `.zip`. |
 | Archivos repetidos a propósito | Si son idénticos y están en la misma carpeta, solo queda uno. |
 | PDF escaneados | No hay OCR: el idioma queda `Sin determinar`. |
 | Unidades de red o extraíbles | No se retiran duplicados. |
@@ -70,7 +70,7 @@ Los nombres existentes no se sobrescriben. Las preferencias se guardan en `%LOCA
 
 ## Pendiente
 
-Vista previa y deshacer, exclusión de carpetas de código y del sistema, OCR para PDF escaneados e identificación bibliográfica.
+Vista previa y deshacer, OCR para PDF escaneados e identificación bibliográfica.
 
 ## Compilar y probar
 
