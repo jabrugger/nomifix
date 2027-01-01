@@ -80,7 +80,7 @@ internal static class MetadatosEpub
         }
         // ZIP describe el contenedor, no invalida formatos especializados ya nombrados.
         string hint = Path.GetExtension(hintName).TrimStart('.').ToLowerInvariant();
-        return hint is "cbz" or "jar" or "apk" or "xpi" ? hint : "zip";
+        return hint is "cbz" or "jar" or "apk" or "xpi" or "whl" or "kmz" or "odg" ? hint : "zip";
     }
 
     public static string? ObtenerNombre(string ruta, Action<string, string> log, string? nombreActual = null)

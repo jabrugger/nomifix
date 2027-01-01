@@ -59,10 +59,10 @@ Enable **Clasificar al terminar** and pick a destination. Non-books go to catego
 
 | Case | What happens today |
 |---|---|
-| Git or source code folders | Processed like any other: `.git/HEAD` → `HEAD.txt`, `__init__.py` → `init.py`. They may stop working. |
-| Text files without extension | Get `.txt` (`Makefile` → `Makefile.txt`). |
-| Unrecognized ZIP-based formats | `.whl`, `.kmz` or `.odg` become `.zip`. |
-| Files whose content starts with `BM` | Taken for images: a `.csv` may become `.bmp`. |
+| Version control, dependency and system folders | **Left alone** and not traversed: `.git`, `.svn`, `.hg`, `.bzr`, `_darcs`, `CVS`, `node_modules`, `bower_components`, `vendor`, `__pycache__`, `.venv`, `venv`, `.tox`, `.vs`, `.idea`, `.vscode`, `.gradle`, the Recycle Bin, `Windows`, `Program Files` and `ProgramData`. Nothing inside them is touched either. |
+| The rest of a source code project | **Is processed.** Source files (`.py`, `.js`, `.cs`, `.sh`, `.whl`, etc.) and `__init__`-style names keep their name; everything else is normalized as usual. With duplicate removal on, identical files (empty ones, for instance) are still removed. |
+| Text files without extension | `Makefile`, `Dockerfile`, `LICENSE`, `README`, `HEAD` and other well-known names are left as they are. Any other gets `.txt`. |
+| Unrecognized ZIP-based formats | `.cbz`, `.jar`, `.apk`, `.xpi`, `.whl`, `.kmz` and `.odg` are kept. Others (such as `.nupkg` or `.vsix`) become `.zip`. |
 | Intentionally repeated files | If identical and in the same folder, only one stays. |
 | Scanned PDFs | No OCR: language is left undetermined. |
 | Network or removable drives | Duplicates are not removed. |

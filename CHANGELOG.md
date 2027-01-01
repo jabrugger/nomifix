@@ -5,9 +5,9 @@
 ### Español
 Primera versión de prueba: normalización de nombres, reparación de caracteres, detección de extensiones por contenido, retiro de duplicados idénticos a la Papelera, nombres desde metadatos EPUB, clasificación por tipo, idioma e inicial, reintentos configurables, preferencias persistentes y diálogo «Acerca de».
 
-Sin vista previa ni deshacer. Ver los límites conocidos en el [README](README.md#límites-conocidos).
+No recorre carpetas de control de versiones, dependencias ni sistema. Sin vista previa ni deshacer. Ver los límites conocidos en el [README](README.md#límites-conocidos).
 
 ### English
 First test release: name normalization, character repair, content-based extension detection, identical-duplicate removal to the Recycle Bin, names from EPUB metadata, sorting by type, language and initial, configurable retries, saved preferences and an About dialog.
 
-No preview or undo. See [known limits](README.en.md#known-limits).
+Version control, dependency and system folders are skipped. No preview or undo. See [known limits](README.en.md#known-limits).

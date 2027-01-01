@@ -105,6 +105,7 @@ try
     PruebasDuplicados.Verificar(Check, root);
     PruebasClasificador.Verificar(Check, root);
     PruebasPersistencia.Verificar(Check, root);
+    PruebasProtecciones.Verificar(Check, root);
     Console.WriteLine($"{count} comprobaciones correctas.");
 }
 finally
