@@ -10,7 +10,7 @@
     <RootNamespace>Nomifix</RootNamespace>
     <Product>Nomifix</Product>
     <Title>Nomifix</Title>
-    <Version>1.0.0-beta.1</Version>
+    <Version>1.0.0-beta.2</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Authors>Jorge Andrés Brugger</Authors>
     <Company>ideaworks</Company>
