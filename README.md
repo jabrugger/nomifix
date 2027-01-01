@@ -27,7 +27,7 @@ Todo funciona en tu equipo, sin conexión y sin enviar datos.
 
 Requiere Windows 10 u 11 de 64 bits.
 
-1. Descargá `Nomifix-1.0.0-beta.1-win-x64.zip` desde [Releases](https://github.com/jabrugger/nomifix/releases).
+1. Descargá `Nomifix-1.0.0-beta.2-win-x64.zip` desde [Releases](https://github.com/jabrugger/nomifix/releases).
 2. Extraelo en una carpeta donde tengas permiso de escritura (no en `Archivos de programa`).
 3. Ejecutá `Nomifix.exe`, dejando la carpeta `Lingua` a su lado. No hay instalador ni hace falta instalar .NET.
 

@@ -29,7 +29,7 @@ Everything runs locally, offline, and no data is sent anywhere.
 
 Requires 64-bit Windows 10 or 11.
 
-1. Download `Nomifix-1.0.0-beta.1-win-x64.zip` from [Releases](https://github.com/jabrugger/nomifix/releases).
+1. Download `Nomifix-1.0.0-beta.2-win-x64.zip` from [Releases](https://github.com/jabrugger/nomifix/releases).
 2. Extract it to a folder you can write to (not `Program Files`).
 3. Run `Nomifix.exe`, keeping the `Lingua` folder next to it. There is no installer and .NET is not required.
 
