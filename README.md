@@ -58,10 +58,12 @@ Activá **Clasificar al terminar** y elegí un destino. Los archivos que no son 
 | Caso | Qué pasa hoy |
 |---|---|
 | Carpetas de control de versiones, dependencias y sistema | **No se tocan** ni se recorren: `.git`, `.svn`, `.hg`, `.bzr`, `_darcs`, `CVS`, `node_modules`, `bower_components`, `vendor`, `__pycache__`, `.venv`, `venv`, `.tox`, `.vs`, `.idea`, `.vscode`, `.gradle`, la Papelera, `Windows`, `Program Files` y `ProgramData`. Tampoco lo que esté dentro de ellas. |
-| El resto de un proyecto de código | **Sí se procesa.** Conservan su nombre los archivos de código (`.py`, `.js`, `.cs`, `.sh`, `.whl`, etc.) y los tipo `__init__`; los demás se normalizan como siempre. Con «Retirar duplicados» activado, los archivos idénticos (por ejemplo, vacíos) se retiran igual. |
+| El resto de un proyecto de código | **Sí se procesa.** Conservan su nombre los archivos de código (`.py`, `.js`, `.cs`, `.sh`, `.whl`, etc.) y los tipo `__init__`; los demás se normalizan como siempre. Ver abajo qué duplicados se retiran. |
 | Archivos de texto sin extensión | `Makefile`, `Dockerfile`, `LICENSE`, `README`, `HEAD` y otros nombres conocidos quedan igual. Cualquier otro recibe `.txt`. |
 | Formatos basados en ZIP no reconocidos | Se conservan `.cbz`, `.jar`, `.apk`, `.xpi`, `.whl`, `.kmz` y `.odg`. Otros (por ejemplo `.nupkg` o `.vsix`) pasan a `.zip`. |
-| Archivos repetidos a propósito | Si son idénticos y están en la misma carpeta, solo queda uno. |
+| Archivos repetidos a propósito | Si son idénticos y están en la misma carpeta, solo queda uno, salvo los casos de las dos filas siguientes. Incluye, por ejemplo, archivos de configuración o datos idénticos dentro de un proyecto. |
+| Archivos vacíos | **No se retiran**, aunque se llamen igual. |
+| Archivos de código y nombres conocidos | `.py`, `.js`, `.cs`, `__init__`, `Makefile`, `LICENSE`, etc. **no se retiran**, salvo que el nombre termine como copia: `(1)`, ` - copia` o ` - Copy`. |
 | PDF escaneados | No hay OCR: el idioma queda `Sin determinar`. |
 | Unidades de red o extraíbles | No se retiran duplicados. |
 | Idioma de la interfaz | Solo español. |

@@ -13,12 +13,14 @@ internal static class Duplicados
         foreach (var carpeta in rutas.GroupBy(Path.GetDirectoryName, StringComparer.OrdinalIgnoreCase))
         {
             var grupos = new Dictionary<long, List<string>>();
-            foreach (string ruta in carpeta.OrderBy(PenalizacionNombre).ThenBy(p => p, StringComparer.OrdinalIgnoreCase))
+            // Los protegidos van primero: así sirven de referencia para retirar las demás copias.
+            foreach (string ruta in carpeta.OrderBy(p => Retirable(p) ? 1 : 0).ThenBy(PenalizacionNombre).ThenBy(p => p, StringComparer.OrdinalIgnoreCase))
             {
                 try
                 {
                     var info = new FileInfo(ruta);
-                    if ((info.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                    // Un archivo vacío no es copia de otro: su nombre es lo único que lo distingue.
+                    if ((info.Attributes & FileAttributes.ReparsePoint) != 0 || info.Length == 0) continue;
                     if (!grupos.TryGetValue(info.Length, out var grupo)) grupos[info.Length] = grupo = [];
                     grupo.Add(ruta);
                 }
@@ -31,7 +33,7 @@ internal static class Duplicados
                 foreach (string ruta in grupo)
                 {
                     bool retirado = false;
-                    foreach (string conservar in conservados)
+                    foreach (string conservar in Retirable(ruta) ? conservados : [])
                     {
                         try
                         {
@@ -72,6 +74,12 @@ internal static class Duplicados
             if (nx == 0) return true;
         }
     }
+
+    // «nombre (1)», «nombre - copia» o «nombre - Copy (2)»: marcas que agregan Windows y los navegadores.
+    private static bool Retirable(string ruta) =>
+        !RenombradorCore.ConservarNombre(Path.GetFileName(ruta)) ||
+        System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileNameWithoutExtension(ruta),
+            @"( \(\d+\)| - (copia|copy)( \(\d+\))?)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     internal static int PenalizacionNombre(string ruta)
     {
